@@ -39,14 +39,14 @@ private func review(_ state: ReviewState, by login: String = viewer) -> ReviewSn
     #expect(items([hidden, requested, normal], ignoredRepos: ["docs"]).map(\.pr.ref.number) == [2, 3])
 }
 
-@Test func draftsGoLastOldestFirstWithinEachGroup() {
+@Test func draftsOfOthersAreLeftOut() {
     let prs = [
         PullRequestSnapshot.fixture(number: 1, author: otherHuman, isDraft: true, createdAt: at(1)),
         PullRequestSnapshot.fixture(number: 2, author: otherHuman, createdAt: at(30)),
-        PullRequestSnapshot.fixture(number: 3, author: otherHuman, isDraft: true, createdAt: at(0)),
+        PullRequestSnapshot.fixture(number: 3, author: otherHuman, isDraft: true, createdAt: at(0), requestedReviewers: [viewer]),
         PullRequestSnapshot.fixture(number: 4, author: otherHuman, createdAt: at(10)),
     ]
-    #expect(items(prs).map(\.pr.ref.number) == [4, 2, 3, 1])
+    #expect(items(prs).map(\.pr.ref.number) == [4, 2])
 }
 
 @Test func botAuthoredPullRequestIsListed() {
@@ -64,18 +64,17 @@ private func review(_ state: ReviewState, by login: String = viewer) -> ReviewSn
     let prs = [
         PullRequestSnapshot.fixture(number: 1, author: otherHuman, createdAt: at(0)),
         PullRequestSnapshot.fixture(number: 2, author: otherHuman, createdAt: at(50), requestedReviewers: [viewer]),
-        PullRequestSnapshot.fixture(number: 3, author: otherHuman, isDraft: true, createdAt: at(10), requestedReviewers: [viewer.uppercased()]),
+        PullRequestSnapshot.fixture(number: 3, author: otherHuman, createdAt: at(10), requestedReviewers: [viewer.uppercased()]),
     ]
     let result = items(prs)
 
-    #expect(result.map(\.pr.ref.number) == [2, 1, 3])
-    #expect(result.map(\.isRequested) == [true, false, true])
+    #expect(result.map(\.pr.ref.number) == [3, 2, 1])
+    #expect(result.map(\.isRequested) == [true, true, false])
 }
 
 @Test func theListFollowsWhereEachPullRequestStandsForTheViewer() {
     let reviewed = [review(.approved)]
     let prs = [
-        PullRequestSnapshot.fixture(number: 1, author: otherHuman, isDraft: true, createdAt: at(1)),
         PullRequestSnapshot.fixture(number: 2, author: otherHuman, createdAt: at(2), mergeState: .blocked, reviews: reviewed),
         PullRequestSnapshot.fixture(number: 3, author: otherHuman, createdAt: at(3), mergeState: .clean, reviews: reviewed),
         PullRequestSnapshot.fixture(number: 4, author: otherHuman, createdAt: at(4)),
@@ -83,13 +82,13 @@ private func review(_ state: ReviewState, by login: String = viewer) -> ReviewSn
     ]
     let result = items(prs)
 
-    #expect(result.map(\.pr.ref.number) == [5, 4, 3, 2, 1])
-    #expect(result.map(\.status) == [.requested, .team, .reviewedReady, .reviewed, .draft])
+    #expect(result.map(\.pr.ref.number) == [5, 4, 3, 2])
+    #expect(result.map(\.status) == [.requested, .team, .reviewedReady, .reviewed])
 }
 
-@Test func aReviewedDraftIsStillADraft() {
+@Test func aReviewedDraftIsLeftOutToo() {
     let draft = PullRequestSnapshot.fixture(author: otherHuman, isDraft: true, reviews: [review(.approved)])
-    #expect(items([draft]).map(\.status) == [.draft])
+    #expect(items([draft]).isEmpty)
 }
 
 @Test func onlyWhatWaitsForTheViewerCountsAndNotifies() {
@@ -150,17 +149,17 @@ private func bots(_ prs: [PullRequestSnapshot], skip: Bool, listed: Set<String> 
     #expect(hidden.total == 0)
 }
 
-@Test func aDraftDoesNotCountNotifyOrLightTheReviewPillEvenWhenTheViewerWasRequested() {
+@Test func aDraftOfSomeoneElseIsNotListedCountedOrNotifiedEvenWhenTheViewerWasRequested() {
     let draft = PullRequestSnapshot.fixture(number: 1, author: otherHuman, isDraft: true)
     let requestedDraft = PullRequestSnapshot.fixture(number: 2, author: otherHuman, isDraft: true, requestedReviewers: [viewer])
     let ready = PullRequestSnapshot.fixture(number: 3, author: otherHuman)
     let summary = SummaryBuilder.build(minePRs: [], reviewPRs: [draft, requestedDraft, ready], viewer: viewer, ignoredBots: [], ignoredRepos: [])
 
-    #expect(summary.review.count == 3)
+    #expect(summary.review.map(\.pr.ref.number) == [3])
     #expect(summary.awaitingReviewCount == 1)
     #expect(summary.total == 1)
     #expect(summary.count(for: .review) == 1)
-    #expect(summary.count(for: .draft) == 2)
+    #expect(summary.count(for: .draft) == 0)
     #expect(summary.pendingKeys.map(\.ref.number) == [3])
 }
 
@@ -168,6 +167,6 @@ private func bots(_ prs: [PullRequestSnapshot], skip: Bool, listed: Set<String> 
     let asDraft = PullRequestSnapshot.fixture(number: 1, author: otherHuman, isDraft: true)
     let ready = PullRequestSnapshot.fixture(number: 1, author: otherHuman)
 
-    #expect(items([asDraft]).allSatisfy { !$0.needsAction })
+    #expect(items([asDraft]).isEmpty)
     #expect(items([ready]).allSatisfy { $0.needsAction })
 }

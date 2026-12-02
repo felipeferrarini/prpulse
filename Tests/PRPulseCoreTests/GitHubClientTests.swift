@@ -128,6 +128,21 @@ private func emptySearch() -> Data {
     #expect(prs.map(\.ref.number).sorted() == [7, 8])
 }
 
+@Test func pullRequestsTheSearchStillCallsOpenButAreClosedOrMergedAreDropped() async throws {
+    var closed = minimalPR(number: 2)
+    closed["state"] = "CLOSED"
+    var merged = minimalPR(number: 3)
+    merged["state"] = "MERGED"
+    var open = minimalPR(number: 4)
+    open["state"] = "OPEN"
+    let transport = FakeTransport { query, _ in
+        query.contains("pr0:") ? json(["data": [:]]) : searchResponse(nodes: [minimalPR(number: 1), closed, merged, open])
+    }
+
+    #expect(try await client(transport).minePullRequests(org: "org", viewer: "me").map(\.ref.number) == [1, 4])
+    #expect(transport.calls.contains { $0.query.contains(" state ") })
+}
+
 @Test func searchSkipsNullNodesWithoutDroppingThePage() async throws {
     let rawPage = json(["data": ["search": ["issueCount": 3, "pageInfo": ["hasNextPage": false], "nodes": [minimalPR(number: 1), NSNull(), minimalPR(number: 3)]]]])
     let withNull = FakeTransport { query, _ in query.contains("pr0:") ? json(["data": [:]]) : rawPage }

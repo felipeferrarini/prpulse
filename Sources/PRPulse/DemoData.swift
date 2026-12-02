@@ -47,7 +47,6 @@ enum DemoData {
             review(208, "api", "Fix pagination on /invoices", author: "mia", hoursAgo: 7, requested: true),
             review(133, "mobile", "Offline upload queue", author: "ivan", hoursAgo: 121),
             review(419, "web", "Swap the date library for Temporal", author: "leo", hoursAgo: 27, conflicting: true),
-            review(77, "docs", "Onboarding guide v2", author: "noor", hoursAgo: 4, draft: true),
             review(301, "api", "Pagination: cursor on (created_at, id) (1/3)", author: "mia", hoursAgo: 40, requested: true, stack: (7, 3, 1)),
             review(302, "api", "Pagination: cap the page size (2/3)", author: "mia", hoursAgo: 39, requested: true, stack: (7, 3, 2)),
             review(303, "api", "Pagination: document the new limits (3/3)", author: "mia", hoursAgo: 38, stack: (7, 3, 3)),

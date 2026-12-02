@@ -36,7 +36,7 @@ O PRPulse consulta o GitHub a cada poucos minutos, mantém **duas listas curtas*
 
 ## O que você recebe
 
-- **Para revisar:** toda PR aberta de outras pessoas da organização, inclusive as que você já revisou. As que esperam por você vêm primeiro (as que pediram você, depois as que ninguém revisou), depois as que você revisou (as que podem subir na frente) e os rascunhos. Um aviso marca as PRs com conflito de merge, e cada linha mostra há quanto tempo a PR espera (âmbar depois de 1 dia, vermelho depois de 3). Só as que esperam o seu review contam no ícone.
+- **Para revisar:** toda PR aberta de outras pessoas da organização que está pronta para review, inclusive as que você já revisou; os rascunhos dos outros ficam de fora até serem marcados como prontos. As que esperam por você vêm primeiro (as que pediram você, depois as que ninguém revisou), depois as que você revisou (as que podem subir na frente). Um aviso marca as PRs com conflito de merge, e cada linha mostra há quanto tempo a PR espera (âmbar depois de 1 dia, vermelho depois de 3). Só as que esperam o seu review contam no ícone.
 - **Minhas PRs:** todas as suas PRs abertas, as mais urgentes primeiro: *Conflito*, depois o que precisa de resposta (*Ajustar*, *Responder*), depois *Corrigir CI* e *Merge*, depois as que ninguém revisou ainda, as em review e os rascunhos. Cada uma traz o verbo que resolve. Só as que pedem algo de você contam no ícone.
 - **Filtros por ação** e dois layouts, visão única ou lado a lado. A escolha fica salva.
 - **Ordenar e filtrar:** toda lista tem um menu de ordem (prioridade, a padrão, mais antigas, mais novas, atividade recente, projeto e, em *Para revisar*, autor), e a escolha fica salva. Em *Para revisar* você também busca por título e branch e filtra por autor e projeto; esses filtros zeram a cada abertura do popover. Uma PR que ninguém revisou ganha o botão *Copiar link* (ao passar o mouse) para você cobrar a pessoa certa.
@@ -194,7 +194,7 @@ Uma PR com vários motivos aparece uma vez, com o mais urgente em destaque e um 
 
 ### Para revisar
 
-Todas as PRs abertas de outras pessoas na organização, nesta ordem por padrão: pedidos a você, PRs que ninguém revisou ainda, PRs que você revisou e podem subir, PRs que você revisou e ainda não podem, e rascunhos; dentro de cada grupo, as mais antigas na frente. Só os dois primeiros grupos precisam de você, então só eles contam no ícone e nas notificações, e um rascunho nunca conta, mesmo que tenham pedido você: ele passa a contar quando é marcado como pronto. Uma PR que você revisou continua na lista (com a etiqueta *Revisada*, ou *Pode subir* quando dá para fazer o merge) e só volta a precisar de você se pedirem um novo review. Uma PR com conflito de merge ganha um pequeno aviso.
+Todas as PRs abertas de outras pessoas na organização, menos os rascunhos, nesta ordem por padrão: pedidos a você, PRs que ninguém revisou ainda, PRs que você revisou e podem subir, e PRs que você revisou e ainda não podem; dentro de cada grupo, as mais antigas na frente. Só os dois primeiros grupos precisam de você, então só eles contam no ícone e nas notificações. Um rascunho aparece, e conta, quando é marcado como pronto, mesmo que tenham pedido você antes. Uma PR que você revisou continua na lista (com a etiqueta *Revisada*, ou *Pode subir* quando dá para fazer o merge) e só volta a precisar de você se pedirem um novo review. Uma PR com conflito de merge ganha um pequeno aviso.
 
 ## Privacidade
 

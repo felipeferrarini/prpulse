@@ -11,6 +11,7 @@ public enum ReviewClassifier {
         let ignored = Set(ignoredRepos.map { $0.lowercased() })
         let bots = Set(ignoredBots.map { $0.lowercased() })
         let items = prs
+            .filter { !$0.isDraft }
             .filter { !skipsBotAuthors || !isBotAuthored($0, bots: bots) }
             .filter { isListed($0, viewer: viewer, ignored: ignored) }
             .map { ReviewItem(pr: $0, isRequested: isRequested($0, viewer: viewer), hasReviewed: hasSubmittedReview($0, by: viewer)) }
@@ -22,7 +23,8 @@ public enum ReviewClassifier {
         pr.author.isBot || bots.contains(pr.author.login.lowercased())
     }
 
-    /// Every open pull request of someone else, the ones the viewer reviewed too, except those of a repository the viewer hid.
+    /// Every open pull request of someone else that is ready to be reviewed, the ones the viewer reviewed too, except those of a
+    /// repository the viewer hid. A draft of someone else is left out: it is not ready for anyone yet.
     private static func isListed(_ pr: PullRequestSnapshot, viewer: String, ignored: Set<String>) -> Bool {
         guard !pr.author.isSame(as: viewer) else { return false }
         return !isHiddenByRepo(pr, viewer: viewer, ignored: ignored)

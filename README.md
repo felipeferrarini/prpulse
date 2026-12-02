@@ -44,7 +44,7 @@ PRPulse polls GitHub every few minutes, keeps **two short lists** in your menu b
 
 ### Two lists, ordered by what to do first
 
-**To review** has every open PR of someone else in the organization, the ones you already reviewed too. By default the ones that wait for you come first (those that requested you, then those nobody has reviewed yet), then the ones you reviewed (the mergeable first), then drafts. A small warning marks any PR that has a merge conflict. Each row shows how long it has been waiting, in amber after a day and red after three. Only the ones that wait for your review count in the icon and in the notifications. **My PRs** has all of your own open PRs, the most urgent first: a *Conflict*, then what needs an answer (*Update*, *Reply*), then *Fix CI* and *Merge*, then the ones nobody has reviewed yet, the ones in review, and drafts. Each is tagged with the verb that clears it. Only the ones that ask something of you count in the icon.
+**To review** has every open PR of someone else in the organization that is ready for review, the ones you already reviewed too; drafts of others stay out until they are marked ready. By default the ones that wait for you come first (those that requested you, then those nobody has reviewed yet), then the ones you reviewed (the mergeable first). A small warning marks any PR that has a merge conflict. Each row shows how long it has been waiting, in amber after a day and red after three. Only the ones that wait for your review count in the icon and in the notifications. **My PRs** has all of your own open PRs, the most urgent first: a *Conflict*, then what needs an answer (*Update*, *Reply*), then *Fix CI* and *Merge*, then the ones nobody has reviewed yet, the ones in review, and drafts. Each is tagged with the verb that clears it. Only the ones that ask something of you count in the icon.
 
 Tap the action filters to dim everything else, or switch between a single view and a side by side one. The choice is remembered.
 
@@ -323,7 +323,7 @@ A PR with several reasons appears once, with the most urgent one highlighted and
 
 ### To review
 
-Every open PR from other people in the organization, in this order by default: requests to you, PRs nobody has reviewed yet, PRs you reviewed that can be merged, PRs you reviewed that cannot yet, and drafts; the oldest wait first within each. Only the first two groups need you, so only they count in the icon and in the notifications, and a draft never does, even if you were requested: it starts to count when it is marked ready. A PR you reviewed stays in the list (tagged *Reviewed*, or *Ready to merge* when it can go), and it needs you again only if you are asked for a new review. A PR with a merge conflict has a small warning.
+Every open PR from other people in the organization, except drafts, in this order by default: requests to you, PRs nobody has reviewed yet, PRs you reviewed that can be merged, and PRs you reviewed that cannot yet; the oldest wait first within each. Only the first two groups need you, so only they count in the icon and in the notifications. A draft shows up, and counts, once it is marked ready, even if you were requested before. A PR you reviewed stays in the list (tagged *Reviewed*, or *Ready to merge* when it can go), and it needs you again only if you are asked for a new review. A PR with a merge conflict has a small warning.
 
 ### Waiting time
 

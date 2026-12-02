@@ -144,7 +144,7 @@ public struct GitHubClient: PullRequestProvider {
         var variables: [String: Any] = ["q": query, "first": size]
         if let after { variables["after"] = after }
         let search = try await searchData(fragment, variables).object("search")
-        let nodes = (search?.array("nodes") ?? []).filter { $0.int("number") != nil }
+        let nodes = (search?.array("nodes") ?? []).filter { $0.int("number") != nil && Self.isOpen($0) }
         let pageInfo = search?.object("pageInfo")
         let hasNext = pageInfo?.bool("hasNextPage") ?? false
         return Page(
@@ -152,6 +152,12 @@ public struct GitHubClient: PullRequestProvider {
             pullRequests: try await withAllThreads(nodes),
             nextCursor: hasNext ? pageInfo?.string("endCursor") : nil
         )
+    }
+
+    /// GitHub's search index can lag behind for a while and still answer `is:open` with pull requests that were closed or
+    /// merged minutes ago, so the state each one reports wins.
+    private static func isOpen(_ node: JSONObject) -> Bool {
+        (node.string("state") ?? "OPEN") == "OPEN"
     }
 
     /// Asks for the stacks too. A host that does not have them (GitHub Enterprise Server, so far) refuses the whole query, so

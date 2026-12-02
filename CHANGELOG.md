@@ -4,6 +4,14 @@ All notable changes to PRPulse. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Changed
+
+- **Drafts of others leave To review.** They showed at the end of the list and under the **Draft** pill. Now a pull request of someone else shows up only once it is marked ready for review; the **Draft** pill is about your own drafts.
+
+### Fixed
+
+- **Closed pull requests no longer linger.** GitHub's search can take a while to notice that a pull request was closed or merged and keeps returning it as open. PRPulse now checks the state of each one and drops those that are no longer open, so they disappear on the next refresh.
+
 ## [0.16.0] - 2026-11-25
 
 ### Added
