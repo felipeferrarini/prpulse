@@ -4,6 +4,8 @@ All notable changes to PRPulse. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-02
+
 ### Changed
 
 - **Drafts of others leave To review.** They showed at the end of the list and under the **Draft** pill. Now a pull request of someone else shows up only once it is marked ready for review; the **Draft** pill is about your own drafts.
